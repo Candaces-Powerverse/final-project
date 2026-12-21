@@ -27,36 +27,46 @@ header {
   position: relative;
 }
 
-header .row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .purple {
   color: #6415ff;
 }
 
 h1 {
-  font-size: 36px;
+  font-size: 48px;
   color: #1a202c;
   line-height: 1.25;
 }
 
 p {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
 }
 
-.nav__row {
-  display: flex;
-  justify-content: space-between;
+a {
+  display: inline;
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  border: none;
 }
 
 .row {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+/* Navigation Menus */
+
+.nav__row {
+  display: flex;
+  justify-content: space-between;
 }
 
 .nav__logo {
@@ -69,10 +79,6 @@ p {
 .nav__logo--img {
   height: 40px;
   width: 40px;
-}
-
-img {
-  width: 100%;
 }
 
 .nav__logo--title {
@@ -98,11 +104,6 @@ img {
   position: relative;
   border-bottom: 2px solid transparent;
   transition: all 300ms;
-}
-
-a {
-  display: inline;
-  text-decoration: none;
 }
 
 .nav__link::after {
@@ -160,11 +161,6 @@ a {
   transition: all 300ms ease;
 }
 
-button {
-  cursor: pointer;
-  border: none;
-}
-
 .btn__menu--svg:hover {
   filter: invert(20%) sepia(94%) saturate(7476%) hue-rotate(261deg) brightness(94%) contrast(115%);
 }
@@ -177,7 +173,9 @@ button {
 
 .menu {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 378px;
   margin: 24px 16px;
   padding: 32px;
@@ -223,8 +221,16 @@ button {
   border: none;
 }
 
+/* Header */
+
 .container {
   padding: 96px 0;
+}
+
+header .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .header__description {
@@ -257,14 +263,14 @@ button {
   top: 0;
   bottom: 0;
   z-index: 1;
-  transition: all border-color 300ms ease;
+  transition: border-color 300ms;
 }
 
 .header__email--input:hover {
   border-color: rgb(160, 174, 192);
 }
 
-.header__email--input:focus {
+.header__email--input:focus, .header__email--input:active {
   outline: none;
   border-color: rgb(100, 21, 255);
 }
@@ -310,4 +316,33 @@ button {
 .header__img {
   width: 100%;
   max-width: 768px;
+}
+
+/* Main */
+
+
+
+
+/* Media Responsivness */
+
+@media(max-width: 1280px) {
+  header .row {
+    align-items: flex-end;
+  }
+  h1 {
+    font-size: 36px;
+  }
+  .header__description--para {
+    font-size: 16px;
+  }
+  .header__customers {
+    padding-right: 64px;
+  }
+  .header__img--wrapper {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .header__img {
+    max-width: 512px;
+  }
 }
